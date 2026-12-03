@@ -54,84 +54,129 @@ CSRF_TOKEN = secrets.token_urlsafe(32)
 CSS = """
 :root {
     color-scheme: light;
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #f5f7fb;
-    color: #182235;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f4f7fd;
+    color: #14203a;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
 header {
-    background: #14233c;
-    color: white;
-    padding: 20px max(24px, calc((100% - 1050px)/2));
+    background: linear-gradient(135deg, #0d2a6b 0%, #1d5bd8 100%);
+    color: #ffffff;
+    padding: 28px max(24px, calc((100% - 1050px)/2));
 }
-header h1 { margin: 0 0 5px; font-size: 24px; }
-header p { margin: 0; opacity: .8; }
+header h1 { margin: 0 0 6px; font-size: 26px; }
+header p { margin: 0; opacity: .85; }
 nav {
-    background: white;
-    border-bottom: 1px solid #dde3ee;
-    padding: 12px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #d8e3f8;
+    box-shadow: 0 2px 10px rgba(29, 91, 216, .07);
+    padding: 10px 24px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 6px;
 }
-nav a { color: #264a82; text-decoration: none; font-weight: 600; }
+nav a {
+    color: #1d5bd8;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: background .15s ease;
+}
+nav a:hover { background: #eaf1ff; }
 main { max-width: 1050px; margin: 26px auto; padding: 0 18px; }
 section {
-    background: white;
-    border: 1px solid #e0e5ef;
-    border-radius: 12px;
-    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #d8e3f8;
+    border-radius: 14px;
+    padding: 24px;
     margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(20, 32, 58, .05);
 }
-h2 { margin-top: 0; font-size: 20px; }
-h3 { margin-bottom: 6px; }
+h2 { margin-top: 0; font-size: 20px; color: #0d2a6b; }
+h3 { margin-bottom: 6px; color: #0d2a6b; }
 p { line-height: 1.55; overflow-wrap: anywhere; }
-small, .muted { color: #607087; }
+small, .muted { color: #61719a; }
+label { font-weight: 600; color: #27406e; }
 textarea, input {
     width: 100%;
-    padding: 11px;
-    border: 1px solid #bac5d6;
-    border-radius: 7px;
+    padding: 11px 12px;
+    border: 1px solid #c2d2ef;
+    border-radius: 8px;
     font: inherit;
     margin: 8px 0 12px;
+    background: #fbfcff;
+    color: #14203a;
+}
+textarea:focus, input:focus {
+    outline: none;
+    border-color: #1d5bd8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(29, 91, 216, .18);
 }
 textarea { min-height: 95px; resize: vertical; }
 button {
-    background: #2459b5;
-    color: white;
-    border: 0;
-    border-radius: 7px;
-    padding: 10px 16px;
+    background: #1d5bd8;
+    color: #ffffff;
+    border: 1px solid #1d5bd8;
+    border-radius: 8px;
+    padding: 10px 18px;
     cursor: pointer;
     font: inherit;
+    font-weight: 600;
+    transition: background .15s ease, color .15s ease;
 }
-button.danger { background: #ad3030; }
-button.secondary { background: #475569; }
+button:hover { background: #174aae; border-color: #174aae; }
+button:focus-visible {
+    outline: 3px solid rgba(29, 91, 216, .35);
+    outline-offset: 1px;
+}
+button.danger {
+    background: #ffffff;
+    color: #0d2a6b;
+    border: 1px solid #0d2a6b;
+}
+button.danger:hover { background: #0d2a6b; color: #ffffff; }
+button.secondary {
+    background: #ffffff;
+    color: #1d5bd8;
+    border: 1px solid #1d5bd8;
+}
+button.secondary:hover { background: #eaf1ff; }
 .inline { display: inline-block; margin: 4px 8px 4px 0; }
-.item { border-top: 1px solid #e4e9f1; padding: 15px 0; }
+.item { border-top: 1px solid #e3ebfa; padding: 15px 0; }
 .item:first-of-type { border-top: 0; }
 .notice {
-    border-left: 4px solid #2459b5;
-    background: #edf4ff;
-    padding: 12px;
-    border-radius: 5px;
+    border-left: 4px solid #1d5bd8;
+    background: #eef4ff;
+    padding: 12px 14px;
+    border-radius: 6px;
     margin-bottom: 18px;
 }
 .warning {
-    background: #fff3e8;
-    border-left: 4px solid #d97706;
-    padding: 12px;
+    background: #ffffff;
+    border: 1px dashed #7ea4e6;
+    border-left: 4px solid #1d5bd8;
+    padding: 12px 14px;
+    border-radius: 6px;
     margin-bottom: 18px;
+    color: #27406e;
 }
 .answer {
-    background: #f0f6ff;
+    background: #eef4ff;
+    border: 1px solid #d8e3f8;
     padding: 16px;
-    border-radius: 8px;
+    border-radius: 10px;
     white-space: pre-wrap;
 }
-code { overflow-wrap: anywhere; }
+code {
+    overflow-wrap: anywhere;
+    background: #eef4ff;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
 """
 
 
